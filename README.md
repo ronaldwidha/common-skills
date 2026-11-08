@@ -20,7 +20,7 @@ That also saves money. Thinking is output tokens, the expensive kind. Reading ea
 
 Three folders, each with a simple index, cover the whole lifecycle:
 
-- **`worklog/`: small units of work, not a big upfront spec.** No long specification written before any code. Each piece of work is small and gets its own folder: `intent.md` (what and why), `plan.md` (how, just for this piece), and `output.md` (what shipped and how it was verified). `worklog/README.md` lists every item with a one-word status.
+- **`worklog/`: small units of work, not a big upfront spec.** No long specification written before any code. Each piece of work is small and gets its own folder: `intent.md` (what and why), `plan.md` (how, just for this piece), and `output.md` (what shipped and how it was verified). `worklog/README.md` lists every item with a one-word status. Once the unit's required tests and checks pass, the agent commits its changes and records, unless you explicitly asked to leave them uncommitted.
 - **`releases/`: where small pieces come together.** Some work does need to line up with a bigger milestone, like an App Store version or a launch. A release folder tracks which pieces of work make up that version. Its change log grows as each piece lands, so `release-notes.md` is already written when you ship. Keep release material there too: App Store notes, store descriptions, marketing copy.
 - **`bugs/`: a parking lot.** A bug found halfway through a task is a distraction. Fixing it on the spot pulls you and your agent off course. Log it in `bugs/` and keep the context on the work in front of you. Nothing gets lost, and `bugs/README.md` shows what's open at a glance.
 
@@ -100,7 +100,7 @@ Claude Code and Kiro don't read that layout on their own. Claude Code wants a `C
 | Skill | Scope | What it does |
 |---|---|---|
 | `common-project-setup` | global | Sets up or reconciles a **coding** project. It runs `common-agent-setup`, sets up `.gitignore`, copies the three lifecycle skills below into the project, creates `worklog/`, `bugs/` and `releases/` with their indexes, and adds the lifecycle section to `AGENTS.md`. It also migrates repositories from the old `project-lifecycle` / `project-records` skills. It coordinates the other skills and holds no record rules itself. |
-| `common-work-start` | project | How to work in `worklog/<slug>-<id>/`: `intent.md` before starting, `plan.md` before implementing, `output.md` when done, and how every item closes. Also the ID rule, the worklog index, `worklog/decisions.md`, and evidence proportional to regression risk. |
+| `common-work-start` | project | How to work in `worklog/<slug>-<id>/`: `intent.md` before starting, `plan.md` before implementing, `output.md` when done, and how every item closes. Also the ID rule, the worklog index, `worklog/decisions.md`, evidence proportional to regression risk, and committing each finished unit after its required tests and checks pass. |
 | `common-work-bug-register` | project | How to register a bug in `bugs/bug-<slug>-<id>/README.md`: what to record, linking it to the work item, resolving it only with a verified fix, and keeping `bugs/README.md` and its counts current. |
 | `common-work-release` | project | How to keep `releases/` current: the published baseline, what's in the field (persisted state), compatibility rules, and the release index in `releases/README.md`; `launch-requirements.md` and `release-notes.md` (the running change log) for each target version, updated alongside the work. |
 

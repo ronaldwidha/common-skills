@@ -1,6 +1,6 @@
 ---
 name: common-work-start
-description: Start, maintain, and complete a unit of work in this repository's worklog/ folder (intent.md, plan.md, output.md, the worklog index, and the decisions log). Use for any non-trivial change, before implementing it and again when it is done, when recording a standing decision, or when reconciling work status.
+description: Start, maintain, verify, and commit a unit of work in this repository's worklog/ folder (intent.md, plan.md, output.md, the worklog index, and the decisions log). Use for any non-trivial change, before implementing it and again when it is done, when recording a standing decision, or when reconciling work status.
 ---
 
 # Work records
@@ -126,3 +126,27 @@ Check that the index still has the template's shape, links resolve, the index
 covers every record, the counts match, and `git diff --check` passes. For
 documentation-only changes, don't claim application tests; say why structural
 checks are proportionate.
+
+## Commit the completed unit
+
+After the unit's required tests and checks pass and its records are reconciled,
+commit the completed work. Do not wait for a separate request to commit, unless
+the user explicitly asked to keep the work uncommitted.
+
+- Run the tests and checks needed for the actual change, including any required
+  repository checks. Use still-valid passing results when the tested code has
+  not changed; rerun affected checks after a fix. Do not treat a failed, skipped
+  or unavailable required check as passing. Resolve it before committing, or
+  report the unit as unfinished if it is blocked.
+- Separate release/publication acceptance gates may remain open in their owning
+  release record; they do not prevent committing a verified unit or establish
+  that the release is ready to publish.
+- Review `git status` and the diff, stage only the unit's changes (including its
+  work, bug and release records), and run `git diff --cached --check`. Preserve
+  unrelated user changes and do not commit another contributor's work.
+- Create a focused commit using repository conventions and no AI attribution.
+  If the work is already committed and there is no new diff, do not create an
+  empty commit. Do not push, merge, deploy or publish without authorization.
+- Verify the commit succeeded and report its hash with the validation results
+  and any remaining gates. If Git is unavailable or the commit fails, report
+  that the work remains uncommitted rather than claiming completion.

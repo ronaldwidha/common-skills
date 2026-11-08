@@ -154,4 +154,5 @@ and referred to `project-lifecycle` or `project-records` in `AGENTS.md`.
   `git diff --check` passes.
 
 For a non-trivial reconciliation, create a work record with
-`common-work-start` and finish it with `output.md`. Don't commit unless asked.
+`common-work-start` and follow its completion workflow, including `output.md`,
+the required verification, and committing the finished unit.
