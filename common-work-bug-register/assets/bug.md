@@ -4,6 +4,8 @@ Status: <open | open; blocks release | open; product limitation | resolved | won
 
 Severity: <Release blocking | High | Medium | Low | Test only>
 
+Found in version: <the build it was seen on: app version and build number, or the commit for an unreleased build, e.g. 2.1.0 (24) Debug, `main` @ abc1234>
+
 Found in: <work record link, or how it was found>
 
 <Observed behavior: what happens, under what conditions.>
